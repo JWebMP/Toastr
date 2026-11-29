@@ -9,8 +9,7 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @author GedMarc
  * @since 09 Jun 2017
  */
-public enum ToastrPosition
-{
+public enum ToastrPosition {
     Toast_Top_Right,
     Toast_Top_Left,
     Toast_Top_Full_Width,
@@ -28,10 +27,7 @@ public enum ToastrPosition
     /**
      * A new ToastrPosition
      */
-    ToastrPosition()
-    {
-
-    }
+    ToastrPosition() {}
 
     /**
      * Returns the name or the data contained within
@@ -39,16 +35,11 @@ public enum ToastrPosition
      * @return
      */
     @Override
-    public String toString()
-    {
-        if (data != null && !data.isEmpty())
-        {
+    public String toString() {
+        if (data != null && !data.isEmpty()) {
             return data;
-        }
-        else
-        {
-            return name().toLowerCase()
-                         .replace(CHAR_UNDERSCORE, CHAR_DASH);
+        } else {
+            return name().toLowerCase().replace(CHAR_UNDERSCORE, CHAR_DASH);
         }
     }
 }

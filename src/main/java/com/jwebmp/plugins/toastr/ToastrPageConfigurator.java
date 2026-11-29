@@ -12,8 +12,10 @@ import com.jwebmp.core.services.IPageConfigurator;
  * @author GedMarc
  * @since 08 Jun 2017
  */
-@PluginInformation(pluginName = "Toastr",
-        pluginDescription = "toastr is a Javascript library for non-blocking notifications. jQuery is required. The goal is to create a simple core library that can be customized and extended.",
+@PluginInformation(
+        pluginName = "Toastr",
+        pluginDescription =
+                "toastr is a Javascript library for non-blocking notifications. jQuery is required. The goal is to create a simple core library that can be customized and extended.",
         pluginUniqueName = "toastr",
         pluginVersion = "2.1.3",
         pluginCategories = "popups, dialogs, ui,web ui, framework",
@@ -28,31 +30,25 @@ import com.jwebmp.core.services.IPageConfigurator;
         pluginGroupId = "com.jwebmp.plugins",
         pluginArtifactId = "toastr",
         pluginModuleName = "com.jwebmp.plugins.toastr",
-        pluginStatus = PluginStatus.Released
-)
+        pluginStatus = PluginStatus.Released)
 @TsDependency(value = "toastr", version = "^2.1.4")
 @NgScript(name = "Toastr", value = "node_modules/toastr/toastr.js")
 @NgStyleSheet(name = "Toastr", value = "node_modules/toastr/build/toastr.min.css")
-public class ToastrPageConfigurator
-        implements IPageConfigurator<ToastrPageConfigurator>
-{
+public class ToastrPageConfigurator implements IPageConfigurator<ToastrPageConfigurator> {
     /*
      * Constructs a new ToastrPageConfigurator
      */
-    public ToastrPageConfigurator()
-    {
-        //Nothing needed
+    public ToastrPageConfigurator() {
+        // Nothing needed
     }
 
     @Override
-    public IPage<?> configure(IPage<?> page)
-    {
+    public IPage<?> configure(IPage<?> page) {
         return page;
     }
 
     @Override
-    public boolean enabled()
-    {
+    public boolean enabled() {
         return true;
     }
 }

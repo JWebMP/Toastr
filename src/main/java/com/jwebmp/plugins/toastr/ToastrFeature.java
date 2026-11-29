@@ -11,10 +11,7 @@ import static com.guicedee.modules.services.jsonrepresentation.json.StaticString
  * @author GedMarc
  * @since 09 Jun 2017
  */
-public class ToastrFeature<J extends ToastrFeature<J>>
-        extends Feature<J, ToastrOptions<?>, J>
-{
-
+public class ToastrFeature<J extends ToastrFeature<J>> extends Feature<J, ToastrOptions<?>, J> {
 
     /**
      * The type of the toastr
@@ -34,8 +31,7 @@ public class ToastrFeature<J extends ToastrFeature<J>>
      *
      * @param message
      */
-    public ToastrFeature(String message)
-    {
+    public ToastrFeature(String message) {
         this();
         this.message = message;
     }
@@ -43,10 +39,9 @@ public class ToastrFeature<J extends ToastrFeature<J>>
     /*
      * Constructs a new ToastrFeature
      */
-    public ToastrFeature()
-    {
+    public ToastrFeature() {
         super("ToastrFeature");
-        //Nothing needed
+        // Nothing needed
     }
 
     /**
@@ -55,8 +50,7 @@ public class ToastrFeature<J extends ToastrFeature<J>>
      * @param title
      * @param message
      */
-    public ToastrFeature(String title, String message)
-    {
+    public ToastrFeature(String title, String message) {
         this();
         this.title = title;
         this.message = message;
@@ -69,8 +63,7 @@ public class ToastrFeature<J extends ToastrFeature<J>>
      * @param title
      * @param message
      */
-    public ToastrFeature(ToastrType type, String title, String message)
-    {
+    public ToastrFeature(ToastrType type, String title, String message) {
         this();
         this.type = type;
         this.title = title;
@@ -78,14 +71,12 @@ public class ToastrFeature<J extends ToastrFeature<J>>
     }
 
     @Override
-    public int hashCode()
-    {
+    public int hashCode() {
         return super.hashCode();
     }
 
     @Override
-    public boolean equals(Object obj)
-    {
+    public boolean equals(Object obj) {
         return false;
     }
 
@@ -95,28 +86,22 @@ public class ToastrFeature<J extends ToastrFeature<J>>
      * @return
      */
     @Override
-    public ToastrOptions getOptions()
-    {
-        if (super.getOptions() == null)
-        {
+    public ToastrOptions getOptions() {
+        if (super.getOptions() == null) {
             setOptions(new ToastrOptions());
         }
         return super.getOptions();
     }
 
     @Override
-    protected void assignFunctionsToComponent()
-    {
+    protected void assignFunctionsToComponent() {
         addQuery("toastr.options = " + getOptions() + ";");
-        addQuery("toastr['" +
-                         getType() +
-                         "']('" +
-                         getMessage().replaceAll("'", "\\'") +
-                         STRING_SINGLE_QUOTES +
-                         (getTitle() == null
-                                 ? ""
-                                 : ",'" + getTitle().replaceAll("'", "\\'") + STRING_SINGLE_QUOTES) +
-                         STRING_CLOSING_BRACKET_SEMICOLON);
+        addQuery("toastr['" + getType()
+                + "']('"
+                + getMessage().replaceAll("'", "\\'")
+                + STRING_SINGLE_QUOTES
+                + (getTitle() == null ? "" : ",'" + getTitle().replaceAll("'", "\\'") + STRING_SINGLE_QUOTES)
+                + STRING_CLOSING_BRACKET_SEMICOLON);
     }
 
     /**
@@ -124,10 +109,8 @@ public class ToastrFeature<J extends ToastrFeature<J>>
      *
      * @return
      */
-    public ToastrType getType()
-    {
-        if (type == null)
-        {
+    public ToastrType getType() {
+        if (type == null) {
             return ToastrType.Info;
         }
         return type;
@@ -139,8 +122,7 @@ public class ToastrFeature<J extends ToastrFeature<J>>
      * @param type
      */
     @SuppressWarnings("unchecked")
-    public J setType(ToastrType type)
-    {
+    public J setType(ToastrType type) {
         this.type = type;
         return (J) this;
     }
@@ -150,10 +132,8 @@ public class ToastrFeature<J extends ToastrFeature<J>>
      *
      * @return
      */
-    public String getMessage()
-    {
-        if (message == null)
-        {
+    public String getMessage() {
+        if (message == null) {
             message = "";
         }
         return message;
@@ -164,8 +144,7 @@ public class ToastrFeature<J extends ToastrFeature<J>>
      *
      * @return
      */
-    public String getTitle()
-    {
+    public String getTitle() {
         return title;
     }
 
@@ -175,8 +154,7 @@ public class ToastrFeature<J extends ToastrFeature<J>>
      * @param title
      */
     @SuppressWarnings("unchecked")
-    public J setTitle(String title)
-    {
+    public J setTitle(String title) {
         this.title = title;
         return (J) this;
     }
@@ -187,10 +165,8 @@ public class ToastrFeature<J extends ToastrFeature<J>>
      * @param message
      */
     @SuppressWarnings("unchecked")
-    public J setMessage(String message)
-    {
+    public J setMessage(String message) {
         this.message = message.replaceAll("'", "\\'");
         return (J) this;
     }
-
 }
