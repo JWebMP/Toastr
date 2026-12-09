@@ -5,6 +5,7 @@ module com.jwebmp.plugins.toastr {
     requires com.jwebmp.client;
     requires com.jwebmp.core.base.angular.client;
     requires com.jwebmp.plugins.easingeffects;
+    requires com.jwebmp.plugins.jquery;
     requires com.guicedee.client;
     requires tools.jackson.databind;
     requires com.guicedee.jsonrepresentation;

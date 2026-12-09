@@ -35,18 +35,18 @@ public class ToastrOptionsTest {
         return "toastr.options = {\n" + "  \"closeButton\" : false,\n"
                 + "  \"debug\" : " + debug + ",\n"
                 + "  \"escapeHtml\" : false,\n"
-                + "  \"extendedTimeOut\" : \"1000\",\n"
-                + "  \"hideDuration\" : \"1000\",\n"
+                + "  \"extendedTimeOut\" : 1000,\n"
+                + "  \"hideDuration\" : 1000,\n"
                 + "  \"hideEasing\" : \"linear\",\n"
                 + "  \"hideMethod\" : \"fadeOut\",\n"
                 + "  \"newestOnTop\" : true,\n"
                 + "  \"positionClass\" : \"toast-top-right\",\n"
                 + "  \"preventDuplicates\" : false,\n"
                 + "  \"progressBar\" : false,\n"
-                + "  \"showDuration\" : \"300\",\n"
+                + "  \"showDuration\" : 300,\n"
                 + "  \"showEasing\" : \"swing\",\n"
                 + "  \"showMethod\" : \"" + showMethod + "\",\n"
-                + "  \"timeOut\" : \"5000\"\n"
+                + "  \"timeOut\" : 5000\n"
                 + "};\n";
     }
 

@@ -1,7 +1,5 @@
 package com.jwebmp.plugins.toastr;
 
-import tools.jackson.databind.annotation.JsonSerialize;
-import tools.jackson.databind.ser.std.ToStringSerializer;
 import com.jwebmp.core.htmlbuilder.javascript.JavaScriptPart;
 import com.jwebmp.plugins.easingeffects.JQEasingEffects;
 
@@ -40,22 +38,18 @@ public class ToastrOptions<J extends ToastrOptions<J>> extends JavaScriptPart<J>
     /**
      * The duration for the show
      */
-    @JsonSerialize(using = ToStringSerializer.class)
     private Integer showDuration = 300;
     /**
      * The duration for the hide
      */
-    @JsonSerialize(using = ToStringSerializer.class)
     private Integer hideDuration = 1000;
     /**
      * The timeout duration
      */
-    @JsonSerialize(using = ToStringSerializer.class)
     private Integer timeOut = 5000;
     /**
      * The extended timeout duration
      */
-    @JsonSerialize(using = ToStringSerializer.class)
     private Integer extendedTimeOut = 1000;
     /**
      * The easing effect to show
