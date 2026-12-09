@@ -98,10 +98,51 @@ public class ToastrFeature<J extends ToastrFeature<J>> extends Feature<J, Toastr
         addQuery("toastr.options = " + getOptions() + ";");
         addQuery("toastr['" + getType()
                 + "']('"
-                + getMessage().replaceAll("'", "\\'")
+                + escapeJavaScriptString(getMessage())
                 + STRING_SINGLE_QUOTES
-                + (getTitle() == null ? "" : ",'" + getTitle().replaceAll("'", "\\'") + STRING_SINGLE_QUOTES)
+                + (getTitle() == null ? "" : ",'" + escapeJavaScriptString(getTitle()) + STRING_SINGLE_QUOTES)
                 + STRING_CLOSING_BRACKET_SEMICOLON);
+    }
+
+    /**
+     * Escapes a value so that it can be placed between single quotes in a JavaScript string literal that is itself
+     * rendered inline in an HTML script block.
+     * <p>
+     * Backslashes, both quote characters, line terminators (including U+2028 and U+2029, which end a line in
+     * JavaScript source), other control characters and the angle brackets are escaped. Escaping {@code <} and
+     * {@code >} keeps sequences such as {@code </script>} and {@code <!--} from being seen by the HTML parser.
+     *
+     * @param value the raw value, may be null
+     * @return the escaped value, never null
+     */
+    public static String escapeJavaScriptString(String value) {
+        if (value == null || value.isEmpty()) {
+            return "";
+        }
+        StringBuilder out = new StringBuilder(value.length() + 16);
+        for (int i = 0; i < value.length(); i++) {
+            char c = value.charAt(i);
+            switch (c) {
+                case '\\' -> out.append("\\\\");
+                case '\'' -> out.append("\\'");
+                case '"' -> out.append("\\\"");
+                case '\n' -> out.append("\\n");
+                case '\r' -> out.append("\\r");
+                case '\t' -> out.append("\\t");
+                case '<' -> out.append("\\u003C");
+                case '>' -> out.append("\\u003E");
+                case 0x2028 -> out.append("\\u2028");
+                case 0x2029 -> out.append("\\u2029");
+                default -> {
+                    if (c < 0x20 || c == 0x7F) {
+                        out.append(String.format("\\u%04X", (int) c));
+                    } else {
+                        out.append(c);
+                    }
+                }
+            }
+        }
+        return out.toString();
     }
 
     /**
@@ -160,13 +201,13 @@ public class ToastrFeature<J extends ToastrFeature<J>> extends Feature<J, Toastr
     }
 
     /**
-     * Sets the message of the toaster
+     * Sets the message of the toaster. The raw text is stored and escaped when the script is rendered.
      *
      * @param message
      */
     @SuppressWarnings("unchecked")
     public J setMessage(String message) {
-        this.message = message.replaceAll("'", "\\'");
+        this.message = message;
         return (J) this;
     }
 }
