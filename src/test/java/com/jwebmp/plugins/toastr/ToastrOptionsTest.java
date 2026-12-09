@@ -28,6 +28,29 @@ public class ToastrOptionsTest {
 
     public ToastrOptionsTest() {}
 
+    /**
+     * The expected options block. Property names are serialised in alphabetical order, and every emitted statement is
+     * terminated by a new line.
+     */
+    private static String expectedOptions(boolean debug, String showMethod) {
+        return "toastr.options = {\n" + "  \"closeButton\" : false,\n"
+                + "  \"debug\" : " + debug + ",\n"
+                + "  \"escapeHtml\" : false,\n"
+                + "  \"extendedTimeOut\" : \"1000\",\n"
+                + "  \"hideDuration\" : \"1000\",\n"
+                + "  \"hideEasing\" : \"linear\",\n"
+                + "  \"hideMethod\" : \"fadeOut\",\n"
+                + "  \"newestOnTop\" : true,\n"
+                + "  \"positionClass\" : \"toast-top-right\",\n"
+                + "  \"preventDuplicates\" : false,\n"
+                + "  \"progressBar\" : false,\n"
+                + "  \"showDuration\" : \"300\",\n"
+                + "  \"showEasing\" : \"swing\",\n"
+                + "  \"showMethod\" : \"" + showMethod + "\",\n"
+                + "  \"timeOut\" : \"5000\"\n"
+                + "};\n";
+    }
+
     @Test
     public void testSomeMethod() {
         ToastrOptions to = new ToastrOptions();
@@ -43,22 +66,7 @@ public class ToastrOptionsTest {
         System.out.println(to.renderJavascript());
 
         Assertions.assertEquals(
-                "toastr.options = {\n" + "  \"closeButton\" : false,\n"
-                        + "  \"debug\" : true,\n"
-                        + "  \"newestOnTop\" : true,\n"
-                        + "  \"progressBar\" : false,\n"
-                        + "  \"positionClass\" : \"toast-top-right\",\n"
-                        + "  \"preventDuplicates\" : false,\n"
-                        + "  \"showDuration\" : \"300\",\n"
-                        + "  \"hideDuration\" : \"1000\",\n"
-                        + "  \"timeOut\" : \"5000\",\n"
-                        + "  \"extendedTimeOut\" : \"1000\",\n"
-                        + "  \"showEasing\" : \"swing\",\n"
-                        + "  \"hideEasing\" : \"linear\",\n"
-                        + "  \"showMethod\" : \"fadeIn\",\n"
-                        + "  \"hideMethod\" : \"fadeOut\",\n"
-                        + "  \"escapeHtml\" : false\n"
-                        + "};toastr['info']('Message');",
+                expectedOptions(true, "fadeIn") + "toastr['info']('Message');\n",
                 to.renderJavascript().toString());
     }
 
@@ -71,22 +79,7 @@ public class ToastrOptionsTest {
         System.out.println(to.renderJavascript());
 
         Assertions.assertEquals(
-                "toastr.options = {\n" + "  \"closeButton\" : false,\n"
-                        + "  \"debug\" : true,\n"
-                        + "  \"newestOnTop\" : true,\n"
-                        + "  \"progressBar\" : false,\n"
-                        + "  \"positionClass\" : \"toast-top-right\",\n"
-                        + "  \"preventDuplicates\" : false,\n"
-                        + "  \"showDuration\" : \"300\",\n"
-                        + "  \"hideDuration\" : \"1000\",\n"
-                        + "  \"timeOut\" : \"5000\",\n"
-                        + "  \"extendedTimeOut\" : \"1000\",\n"
-                        + "  \"showEasing\" : \"swing\",\n"
-                        + "  \"hideEasing\" : \"linear\",\n"
-                        + "  \"showMethod\" : \"easeOutSine\",\n"
-                        + "  \"hideMethod\" : \"fadeOut\",\n"
-                        + "  \"escapeHtml\" : false\n"
-                        + "};toastr['error']('Message','Title Test');",
+                expectedOptions(true, "easeOutSine") + "toastr['error']('Message','Title Test');\n",
                 to.renderJavascript().toString());
     }
 
@@ -96,22 +89,7 @@ public class ToastrOptionsTest {
         System.out.println(to.renderJavascript());
 
         Assertions.assertEquals(
-                "toastr.options = {\n" + "  \"closeButton\" : false,\n"
-                        + "  \"debug\" : false,\n"
-                        + "  \"newestOnTop\" : true,\n"
-                        + "  \"progressBar\" : false,\n"
-                        + "  \"positionClass\" : \"toast-top-right\",\n"
-                        + "  \"preventDuplicates\" : false,\n"
-                        + "  \"showDuration\" : \"300\",\n"
-                        + "  \"hideDuration\" : \"1000\",\n"
-                        + "  \"timeOut\" : \"5000\",\n"
-                        + "  \"extendedTimeOut\" : \"1000\",\n"
-                        + "  \"showEasing\" : \"swing\",\n"
-                        + "  \"hideEasing\" : \"linear\",\n"
-                        + "  \"showMethod\" : \"fadeIn\",\n"
-                        + "  \"hideMethod\" : \"fadeOut\",\n"
-                        + "  \"escapeHtml\" : false\n"
-                        + "};toastr['info']('');",
+                expectedOptions(false, "fadeIn") + "toastr['info']('');\n",
                 to.renderJavascript().toString());
     }
 }
